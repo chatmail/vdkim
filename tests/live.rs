@@ -2,7 +2,7 @@ pub mod common;
 
 use n0_dns_resolver::DnsResolver;
 use std::sync::Arc;
-use viadkim::verifier::{Config, VerificationStatus};
+use vdkim::verifier::{Config, VerificationStatus};
 
 // Note:
 // If either the CI relay domain or DKIM key has changed,
@@ -30,7 +30,7 @@ async fn live_verify() {
         ..Default::default()
     };
 
-    let sigs = viadkim::verify(&resolver, &headers, body.as_bytes(), &config).await;
+    let sigs = vdkim::verify(&resolver, &headers, body.as_bytes(), &config).await;
 
     assert_eq!(sigs.len(), 1);
 

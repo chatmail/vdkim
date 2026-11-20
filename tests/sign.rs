@@ -1,7 +1,7 @@
 pub mod common;
 
 use std::str::FromStr;
-use viadkim::{
+use vdkim::{
     header::{FieldBody, FieldName, HeaderFields},
     signature::{CanonicalizationAlgorithm, DomainName, Selector, SigningAlgorithm},
     signer::{Expiration, SignRequest, Timestamp},
@@ -34,7 +34,7 @@ async fn basic_sign() {
     request.format.indentation = "  ".into();
     request.format.tag_order = Some(Box::new(Ord::cmp));
 
-    let sigs = viadkim::sign(headers, &body, [request]).await.unwrap();
+    let sigs = vdkim::sign(headers, &body, [request]).await.unwrap();
 
     assert_eq!(sigs.len(), 1);
 
