@@ -248,6 +248,10 @@ mod tests {
         time::resume();
     }
 
+    // Note:
+    // This test requires a DKIM record on opendkim._domainkey.ci-chatmail.testrun.org.
+    // If we happen to change a domain of a relay used in CI tests,
+    // this also has to be changed here.
     #[cfg(feature = "n0-dns-resolver")]
     #[tokio::test]
     #[ignore = "depends on live DNS records"]
@@ -258,7 +262,7 @@ mod tests {
 
         let resolver = DnsResolver::system_with_fallback();
 
-        let r = look_up_records(&resolver, "gluet.ch", "ed25519.2022")
+        let r = look_up_records(&resolver, "ci-chatmail.testrun.org", "opendkim")
             .await
             .unwrap();
 
