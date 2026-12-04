@@ -30,14 +30,11 @@ use std::{future::Future, io};
 /// * `ErrorKind::NotFound` on the query: NXDOMAIN, no key record found
 /// * `ErrorKind::TimedOut` on the query: timeout
 ///
-/// The inner, per-record `std::io::Error` can be used to signal errors
-/// (parsing, encoding) with individual TXT records.
-///
 /// When **feature `n0-dns-resolver`** is enabled, an implementation of this
 /// trait for the n0 DNS `DnsResolver` is provided.
 pub trait LookupTxt: Send + Sync {
     /// The answer consisting of TXT records found.
-    type Answer: IntoIterator<Item = io::Result<Vec<u8>>>;
+    type Answer: IntoIterator<Item = Vec<u8>>;
     /// The future resolving to the query’s answer.
     type Query<'a>: Future<Output = io::Result<Self::Answer>> + Send + 'a
     where

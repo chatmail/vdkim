@@ -19,7 +19,7 @@ async fn basic_verify() {
                 "sel._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa2048pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }
@@ -64,7 +64,7 @@ async fn limited_body_length() {
                 "sel._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa2048pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }

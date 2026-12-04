@@ -24,7 +24,7 @@ use std::{
 };
 
 impl LookupTxt for DnsResolver {
-    type Answer = Box<dyn Iterator<Item = io::Result<Vec<u8>>>>;
+    type Answer = Box<dyn Iterator<Item = Vec<u8>>>;
     type Query<'a> = Pin<Box<dyn Future<Output = io::Result<Self::Answer>> + Send + 'a>>;
 
     fn lookup_txt(&self, domain: &str) -> Self::Query<'_> {
@@ -42,7 +42,7 @@ impl LookupTxt for DnsResolver {
                 .map(|txt| txt.to_string().into_bytes())
                 .collect();
 
-            let txts: Self::Answer = Box::new(txts.into_iter().map(Ok));
+            let txts: Self::Answer = Box::new(txts.into_iter());
 
             Ok(txts)
         })

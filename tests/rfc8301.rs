@@ -40,7 +40,7 @@ async fn key_512_basic() {
                 "sel._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa512pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }
@@ -87,7 +87,7 @@ async fn sha1_basic() {
                 "sel._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa1024pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }

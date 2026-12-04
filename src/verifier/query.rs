@@ -86,8 +86,8 @@ async fn look_up_records<T: LookupTxt + ?Sized>(
     domain: &str,
     selector: &str,
 ) -> QueryResult {
-    fn parse_utf8(txt: io::Result<Vec<u8>>) -> io::Result<String> {
-        txt.and_then(|s| String::from_utf8(s).map_err(|_| ErrorKind::InvalidData.into()))
+    fn parse_utf8(txt: Vec<u8>) -> io::Result<String> {
+        String::from_utf8(txt).map_err(|_| ErrorKind::InvalidData.into())
     }
 
     // Note the trailing dot: only absolute queries.
@@ -162,7 +162,7 @@ mod tests {
     struct MockLookupTxt;
 
     impl LookupTxt for MockLookupTxt {
-        type Answer = Vec<io::Result<Vec<u8>>>;
+        type Answer = Vec<Vec<u8>>;
         type Query<'a> = Pin<Box<dyn Future<Output = io::Result<Self::Answer>> + Send + 'a>>;
 
         fn lookup_txt(&self, domain: &str) -> Self::Query<'_> {
@@ -173,10 +173,9 @@ mod tests {
                     "sel._domainkey.example.com." => {
                         time::sleep(Duration::from_millis(300)).await;
                         Ok(vec![
-                            Ok(b"one".to_vec()),
-                            Ok(b"two\xff\x00".to_vec()),
-                            Ok(b"three".to_vec()),
-                            Err(ErrorKind::Unsupported.into()),
+                            b"one".to_vec(),
+                            b"two\xff\x00".to_vec(),
+                            b"three".to_vec(),
                         ])
                     }
                     "xn--9j8hqg._domainkey.example.xn--fiqs8s." => {
@@ -241,10 +240,7 @@ mod tests {
             iter.next().unwrap().unwrap_err().kind(),
             ErrorKind::InvalidData
         );
-        assert_eq!(
-            iter.next().unwrap().unwrap_err().kind(),
-            ErrorKind::Unsupported
-        );
+        assert_eq!(iter.next().unwrap().unwrap(), "three");
 
         time::resume();
     }
