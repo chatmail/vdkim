@@ -2,7 +2,7 @@
 name = "vdkim"
 version = "0.2.0"
 edition = "2021"
-rust-version = "1.67.0"
+rust-version = "1.74"
 description = "Implementation of the DomainKeys Identified Mail (DKIM) specification"
 license = "GPL-3.0-or-later"
 categories = ["cryptography", "email"]
