@@ -248,7 +248,7 @@ fn estimate_b_tag_length(signing_key: &SigningKey) -> usize {
     let n = signing_key.signature_length();
     // n is the signature length in bytes, now compute the length of the
     // base64-encoded value:
-    (n + 2) / 3 * 4
+    n.div_ceil(3) * 4
 }
 
 async fn sign_hash(
