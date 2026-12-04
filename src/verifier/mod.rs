@@ -544,7 +544,7 @@ struct VerifierTask {
 /// # struct MockLookupTxt;
 /// #
 /// # impl vdkim::verifier::LookupTxt for MockLookupTxt {
-/// #     type Answer = Vec<io::Result<Vec<u8>>>;
+/// #     type Answer = Vec<Vec<u8>>;
 /// #     type Query<'a> = Pin<Box<dyn Future<Output = io::Result<Self::Answer>> + Send + 'a>>;
 /// #
 /// #     fn lookup_txt(&self, domain: &str) -> Self::Query<'_> {
@@ -553,7 +553,7 @@ struct VerifierTask {
 /// #             match domain.as_str() {
 /// #                 "selector._domainkey.example.com." => {
 /// #                     Ok(vec![
-/// #                         Ok(b"v=DKIM1; k=ed25519; p=f8IRGiRaCQ83GCI56F77ueW0l5hinwOG31ZmlSyReBk=".to_vec()),
+/// #                         b"v=DKIM1; k=ed25519; p=f8IRGiRaCQ83GCI56F77ueW0l5hinwOG31ZmlSyReBk=".to_vec(),
 /// #                     ])
 /// #                 }
 /// #                 _ => unimplemented!(),

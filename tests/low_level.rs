@@ -95,7 +95,7 @@ async fn low_level_sign() {
                 "sel1._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa2048pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }
@@ -177,7 +177,7 @@ async fn low_level_verify() {
                 "sel1._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/rsa2048pub.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }
@@ -189,7 +189,7 @@ async fn low_level_verify() {
     let domain = format!("{selector}._domainkey.{domain}.");
     let result = resolver.lookup_txt(&domain).await.unwrap();
 
-    let record = result.into_iter().next().unwrap().unwrap();
+    let record = result.into_iter().next().unwrap();
     let record = str::from_utf8(&record).unwrap();
 
     let record = DkimKeyRecord::from_str(record).unwrap();

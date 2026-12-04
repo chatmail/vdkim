@@ -12,7 +12,7 @@ use vdkim::{
     verifier::LookupTxt,
 };
 
-type LookupOutput = Vec<io::Result<Vec<u8>>>;
+type LookupOutput = Vec<Vec<u8>>;
 type LookupFuture<'a> = Pin<Box<dyn Future<Output = io::Result<LookupOutput>> + Send + 'a>>;
 
 #[derive(Clone)]

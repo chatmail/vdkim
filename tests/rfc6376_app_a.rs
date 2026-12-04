@@ -99,7 +99,7 @@ fn make_resolver_rsa() -> MockLookup {
                 "brisbane._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/brisbane_rsa.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }
@@ -114,7 +114,7 @@ fn make_resolver_spki() -> MockLookup {
                 "brisbane._domainkey.example.com." => {
                     let base64 =
                         common::read_public_key_file_base64("tests/keys/brisbane_spki.pem").await?;
-                    Ok(vec![Ok(format!("v=DKIM1; k=rsa; p={base64}").into())])
+                    Ok(vec![format!("v=DKIM1; k=rsa; p={base64}").into()])
                 }
                 _ => Err(ErrorKind::NotFound.into()),
             }

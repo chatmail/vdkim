@@ -12,16 +12,16 @@ async fn rfc8463_example() {
     let resolver = MockLookup::new(|name| {
         Box::pin(async move {
             match name {
-                "brisbane._domainkey.football.example.com." => Ok(vec![Ok(
+                "brisbane._domainkey.football.example.com." => Ok(vec![
                     "v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=".into(),
-                )]),
-                "test._domainkey.football.example.com." => Ok(vec![Ok(
+                ]),
+                "test._domainkey.football.example.com." => Ok(vec![
                     "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDkHlOQoBTzWR\
 iGs5V6NpP3idY6Wk08a5qhdR6wy5bdOKb2jLQiY/J16JYi0Qvx/byYzCNb3W91y3FutAC\
 DfzwQ/BC/e/8uBsCR+yz1Lxj+PL6lHvqMKrM3rG4hstT5QjvHO9PzoxZyVYLzBfO2EeC3\
 Ip3G+2kryOTIKT+l/K4w3QIDAQAB"
                         .into(),
-                )]),
+                ]),
                 _ => Err(ErrorKind::NotFound.into()),
             }
         })
