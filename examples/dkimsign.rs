@@ -3,7 +3,7 @@ use tokio::{
     fs,
     io::{self, AsyncReadExt},
 };
-use viadkim::{
+use vdkim::{
     crypto::HashAlgorithm, signer::Expiration, DomainName, Selector, SignRequest, SigningAlgorithm,
     SigningKey, SigningOutput,
 };
@@ -45,8 +45,8 @@ async fn main() {
     // Experiment with the various configuration options here.
     //
     // request.copy_headers = true;
-    // request.body_length = viadkim::signer::BodyLength::MessageContent;
-    // request.identity = Some(viadkim::signature::Identity::new("\"abc|;привет\"@中文.example.com").unwrap());
+    // request.body_length = vdkim::signer::BodyLength::MessageContent;
+    // request.identity = Some(vdkim::signature::Identity::new("\"abc|;привет\"@中文.example.com").unwrap());
     // request.algorithm = SigningAlgorithm::RsaSha1;
     // request.format.tag_order = Some(Box::new(|a, b| a.cmp(b)));
     // request.format.line_width = 64.try_into().unwrap();
@@ -65,7 +65,7 @@ async fn main() {
     let header = header.parse().unwrap();
     let body = body.as_bytes();
 
-    let sigs = viadkim::sign(header, body, [request]).await.unwrap();
+    let sigs = vdkim::sign(header, body, [request]).await.unwrap();
 
     for sig in sigs {
         match sig {

@@ -6,7 +6,7 @@ use std::{
     sync::Arc,
 };
 use tokio::fs;
-use viadkim::{
+use vdkim::{
     crypto::SigningKey,
     header::{HeaderField, HeaderFields},
     verifier::LookupTxt,

@@ -2,7 +2,7 @@ pub mod common;
 
 use common::MockLookup;
 use std::io::ErrorKind;
-use viadkim::{
+use vdkim::{
     crypto,
     header::{FieldBody, FieldName, HeaderFields},
     signature::{DomainName, Selector, SigningAlgorithm},
@@ -51,7 +51,7 @@ async fn copied_headers_ok() {
     ]);
     req.copy_headers = true;
 
-    let sigs = viadkim::sign(headers, &body, [req]).await.unwrap();
+    let sigs = vdkim::sign(headers, &body, [req]).await.unwrap();
 
     let sig = sigs.into_iter().next().unwrap().unwrap();
 
@@ -68,7 +68,7 @@ async fn copied_headers_ok() {
 
     let config = Default::default();
 
-    let sigs = viadkim::verify(&resolver, &headers, &body, &config).await;
+    let sigs = vdkim::verify(&resolver, &headers, &body, &config).await;
 
     let result = sigs.into_iter().next().unwrap();
 
@@ -88,7 +88,7 @@ async fn copied_headers_ok() {
         .map(|(name, value)| (name.clone(), FieldBody::new(&value[..]).unwrap()));
     let headers = common::prepend_header_field(sig.to_header_field(), rest);
 
-    let sigs = viadkim::verify(&resolver, &headers, &body, &config).await;
+    let sigs = vdkim::verify(&resolver, &headers, &body, &config).await;
 
     let result = sigs.into_iter().next().unwrap();
 
