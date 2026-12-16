@@ -392,8 +392,8 @@ mod tests {
     use super::*;
     use crate::signature::CanonicalizationAlgorithm::*;
     use rand::{
-        distributions::{Distribution, Slice},
-        Rng,
+        distr::{slice, Distribution},
+        RngExt,
     };
     use std::{ops::RangeInclusive, str};
 
@@ -671,12 +671,12 @@ mod tests {
         s_len: RangeInclusive<u8>,
         alt_impl: impl Fn(&[u8]) -> Vec<u8>,
     ) {
-        let elems = Slice::new(s_elems).unwrap();
+        let elems = slice::Choose::new(s_elems).unwrap();
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
         for _ in 0..repetitions {
-            let n = rng.gen_range(s_len.clone()).into();
+            let n = rng.random_range(s_len.clone()).into();
             let s: String = elems.sample_iter(&mut rng).copied().take(n).collect();
             let bytes = s.as_bytes();
 
