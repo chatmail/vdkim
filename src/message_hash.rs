@@ -290,8 +290,8 @@ mod tests {
     use super::*;
     use crate::{signature::CanonicalizationAlgorithm::*, util};
     use rand::{
-        distributions::{Distribution, Slice},
-        Rng,
+        distr::{slice, Distribution},
+        RngExt,
     };
     use std::ops::RangeInclusive;
 
@@ -451,19 +451,19 @@ David\r\n\
         param_count: RangeInclusive<u8>,
         limit: RangeInclusive<u8>,
     ) {
-        let elems = Slice::new(elems).unwrap();
+        let elems = slice::Choose::new(elems).unwrap();
 
-        let hashes = Slice::new(&[HashAlgorithm::Sha256]).unwrap();
+        let hashes = slice::Choose::new(&[HashAlgorithm::Sha256]).unwrap();
 
-        let canons = Slice::new(&[Simple, Relaxed]).unwrap();
+        let canons = slice::Choose::new(&[Simple, Relaxed]).unwrap();
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
 
         for _ in 0..repetitions {
             // generate body chunks
             let mut chunks = vec![];
-            for _ in 0..rng.gen_range(chunk_count.clone()) {
-                let n = rng.gen_range(chunk_len.clone()).into();
+            for _ in 0..rng.random_range(chunk_count.clone()) {
+                let n = rng.random_range(chunk_len.clone()).into();
                 let s: String = elems.sample_iter(&mut rng).copied().take(n).collect();
                 chunks.push(s);
             }
@@ -471,11 +471,11 @@ David\r\n\
 
             // generate hasher keys/params
             let mut params = vec![];
-            for _ in 0..rng.gen_range(param_count.clone()) {
-                let l = if rng.gen_bool(1.0 / 4.0) {
+            for _ in 0..rng.random_range(param_count.clone()) {
+                let l = if rng.random_bool(1.0 / 4.0) {
                     None
                 } else {
-                    Some(rng.gen_range(limit.clone()).into())
+                    Some(rng.random_range(limit.clone()).into())
                 };
                 let h = hashes.sample(&mut rng);
                 let c = canons.sample(&mut rng);
