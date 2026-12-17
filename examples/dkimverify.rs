@@ -38,7 +38,7 @@ async fn main() {
         // Experiment with the various configuration options here.
         //
         // max_signatures: 5,
-        // min_key_bits: 512,
+        // min_key_bits: 2048,
         ..Default::default()
     };
 
