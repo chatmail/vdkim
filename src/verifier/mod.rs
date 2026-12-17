@@ -577,7 +577,7 @@ struct VerifierTask {
 ///
 /// // Note: Enable Cargo feature `n0-dns-resolver` to make an implementation
 /// // of trait `LookupTxt` available for n0 DNS’s `DnsResolver`.
-/// let resolver /* = TokioAsyncResolver::tokio(...) */;
+/// let resolver /* = DnsResolver::system_with_fallback() */;
 /// # resolver = MockLookupTxt;
 ///
 /// let config = Config::default();
