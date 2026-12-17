@@ -47,7 +47,6 @@ async fn main() {
     // request.copy_headers = true;
     // request.body_length = vdkim::signer::BodyLength::MessageContent;
     // request.identity = Some(vdkim::signature::Identity::new("\"abc|;привет\"@中文.example.com").unwrap());
-    // request.algorithm = SigningAlgorithm::RsaSha1;
     // request.format.tag_order = Some(Box::new(|a, b| a.cmp(b)));
     // request.format.line_width = 64.try_into().unwrap();
     // request.format.indentation = "  ".into();
