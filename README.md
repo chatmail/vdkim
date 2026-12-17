@@ -53,7 +53,7 @@ Two structs provide the entry points to DKIM processing with vdkim:
 
 See the [API documentation] for usage instructions.
 
-The minimum supported Rust version is 1.67.0.
+The minimum supported Rust version is 1.91.0.
 
 [Rust]: https://www.rust-lang.org
 [vdkim]: https://crates.io/crates/vdkim
