@@ -299,11 +299,6 @@ pub enum PolicyError {
     /// Configurable through [`Config::allow_timestamp_in_future`].
     TimestampInFuture,
 
-    /// Signature algorithm using SHA-1 hash algorithm.
-    ///
-    /// Configurable through [`Config::allow_sha1`].
-    Sha1HashAlgorithm,
-
     /// Public key of smaller than acceptable key size.
     ///
     /// Configurable through [`Config::min_key_bits`].
@@ -318,7 +313,6 @@ impl Display for PolicyError {
             Self::UnsignedContent => write!(f, "unsigned content in message body"),
             Self::SignatureExpired => write!(f, "signature expired"),
             Self::TimestampInFuture => write!(f, "timestamp in future"),
-            Self::Sha1HashAlgorithm => write!(f, "SHA-1 hash algorithm not acceptable"),
             Self::KeyTooSmall => write!(f, "public key too small"),
         }
     }

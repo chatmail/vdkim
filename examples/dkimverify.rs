@@ -38,7 +38,6 @@ async fn main() {
         // Experiment with the various configuration options here.
         //
         // max_signatures: 5,
-        // allow_sha1: true,
         // min_key_bits: 512,
         ..Default::default()
     };
