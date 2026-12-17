@@ -90,10 +90,10 @@ fn canonicalize_header_relaxed(result: &mut Vec<u8>, value: &[u8]) {
     }
 
     fn trim_space(mut value: &[u8]) -> &[u8] {
-        while let Some((_, rest)) = value.split_first().filter(|(&b, _)| is_space(b)) {
+        while let Some((_, rest)) = value.split_first().filter(|&(&b, _)| is_space(b)) {
             value = rest;
         }
-        while let Some((_, rest)) = value.split_last().filter(|(&b, _)| is_space(b)) {
+        while let Some((_, rest)) = value.split_last().filter(|&(&b, _)| is_space(b)) {
             value = rest;
         }
         value
@@ -175,16 +175,16 @@ impl BodyCanonicalizer {
     fn canon_chunk_simple<'a>(&mut self, mut bytes: &'a [u8]) -> Cow<'a, [u8]> {
         // Optimisation for the common case: whole message body with final CRLFs
         // may be returned directly in borrowed form.
-        if matches!(self.state, CState::Init) {
-            if let Some(mut bnext) = bytes.strip_suffix(&CRLF) {
-                while let Some(bx) = bnext.strip_suffix(&CRLF) {
-                    (bytes, bnext) = (bnext, bx);
-                    self.empty_lines += 1;
-                }
-                self.blank_line = true;
-                self.state = CState::CrLf;
-                return bytes.into();
+        if matches!(self.state, CState::Init)
+            && let Some(mut bnext) = bytes.strip_suffix(&CRLF)
+        {
+            while let Some(bx) = bnext.strip_suffix(&CRLF) {
+                (bytes, bnext) = (bnext, bx);
+                self.empty_lines += 1;
             }
+            self.blank_line = true;
+            self.state = CState::CrLf;
+            return bytes.into();
         }
 
         let mut result = Vec::with_capacity(bytes.len());
@@ -392,8 +392,8 @@ mod tests {
     use super::*;
     use crate::signature::CanonicalizationAlgorithm::*;
     use rand::{
-        distr::{slice, Distribution},
         RngExt,
+        distr::{Distribution, slice},
     };
     use std::{ops::RangeInclusive, str};
 

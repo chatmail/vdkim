@@ -1,10 +1,4 @@
-use std::{
-    future::Future,
-    io::{self, ErrorKind},
-    iter,
-    pin::Pin,
-    sync::Arc,
-};
+use std::{future::Future, io, iter, pin::Pin, sync::Arc};
 use tokio::fs;
 use vdkim::{
     crypto::SigningKey,
@@ -37,7 +31,7 @@ impl LookupTxt for MockLookup {
 
 pub async fn read_signing_key(file_name: &str) -> io::Result<SigningKey> {
     let s = fs::read_to_string(file_name).await?;
-    let key = SigningKey::from_pkcs8_pem(&s).map_err(|e| io::Error::new(ErrorKind::Other, e))?;
+    let key = SigningKey::from_pkcs8_pem(&s).map_err(io::Error::other)?;
     Ok(key)
 }
 

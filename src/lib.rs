@@ -81,10 +81,10 @@ pub use crate::{
     crypto::SigningKey,
     header::{FieldBody, FieldName, HeaderField, HeaderFields},
     signature::{DomainName, Selector, SigningAlgorithm},
-    signer::{sign, RequestError, SignRequest, Signer, SigningError, SigningOutput, SigningResult},
-    util::{decode_base64, encode_base64, Base64Error, CanonicalStr},
+    signer::{RequestError, SignRequest, Signer, SigningError, SigningOutput, SigningResult, sign},
+    util::{Base64Error, CanonicalStr, decode_base64, encode_base64},
     verifier::{
-        verify, Config, DkimResult, VerificationError, VerificationResult, VerificationStatus,
-        Verifier,
+        Config, DkimResult, VerificationError, VerificationResult, VerificationStatus, Verifier,
+        verify,
     },
 };

@@ -1077,16 +1077,16 @@ impl DkimSignature {
             signed_headers.ok_or(DkimSignatureErrorKind::MissingSignedHeadersTag)?;
         let selector = selector.ok_or(DkimSignatureErrorKind::MissingSelectorTag)?;
 
-        if let Some(id) = &identity {
-            if !id.domain.eq_or_subdomain_of(&domain) {
-                return Err(DkimSignatureErrorKind::DomainMismatch);
-            }
+        if let Some(id) = &identity
+            && !id.domain.eq_or_subdomain_of(&domain)
+        {
+            return Err(DkimSignatureErrorKind::DomainMismatch);
         }
 
-        if let (Some(timestamp), Some(expiration)) = (timestamp, expiration) {
-            if expiration <= timestamp {
-                return Err(DkimSignatureErrorKind::ExpirationNotAfterTimestamp);
-            }
+        if let (Some(timestamp), Some(expiration)) = (timestamp, expiration)
+            && expiration <= timestamp
+        {
+            return Err(DkimSignatureErrorKind::ExpirationNotAfterTimestamp);
         }
 
         let canonicalization = canonicalization.unwrap_or_default();

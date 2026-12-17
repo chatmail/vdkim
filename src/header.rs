@@ -397,16 +397,18 @@ mod tests {
 
     #[test]
     fn header_fields_ok() {
-        assert!(HeaderFields::new([
-            (
-                FieldName::new("From").unwrap(),
-                FieldBody::new(*b" me").unwrap()
-            ),
-            (
-                FieldName::new("To").unwrap(),
-                FieldBody::new(*b" you (yes,\r\n\t you!)").unwrap()
-            ),
-        ])
-        .is_ok());
+        assert!(
+            HeaderFields::new([
+                (
+                    FieldName::new("From").unwrap(),
+                    FieldBody::new(*b" me").unwrap()
+                ),
+                (
+                    FieldName::new("To").unwrap(),
+                    FieldBody::new(*b" you (yes,\r\n\t you!)").unwrap()
+                ),
+            ])
+            .is_ok()
+        );
     }
 }

@@ -4,8 +4,8 @@ use tokio::{
     io::{self, AsyncReadExt},
 };
 use vdkim::{
-    crypto::HashAlgorithm, signer::Expiration, DomainName, Selector, SignRequest, SigningAlgorithm,
-    SigningKey, SigningOutput,
+    DomainName, Selector, SignRequest, SigningAlgorithm, SigningKey, SigningOutput,
+    crypto::HashAlgorithm, signer::Expiration,
 };
 
 #[tokio::main(flavor = "current_thread")]
