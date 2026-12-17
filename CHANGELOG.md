@@ -7,8 +7,41 @@ minimum supported Rust version being considered breaking changes.
 
 [semantic versioning]: https://doc.rust-lang.org/cargo/reference/semver.html
 
-## Unreleased
+## 0.3.0 - 2026-12-17
+### Bug Fixes
 
+- Set proper MSRV (#33)
+
+### Documentation
+
+- Fix a typo in "canonicalization" (#43)
+- *(readme)* Set proper MSRV in README.md (#47)
+- *(verifier)* Remove a leftover mention of TokioAsyncResolver (#50)
+
+### Features
+
+- [**breaking**] Remove pre-rfc8301 feature and update cryptography crates (#14)
+- [**breaking**] Replace hickory-resolver with n0-dns-resolver (#19)
+- [**breaking**] Remove inner `io::Result` in `LookupTxt` (#31)
+- [**breaking**] Remove unused `PolicyError::Sha1HashAlgorithm` variant (#46)
+
+### Miscellaneous Tasks
+
+- Update idna, setup CI and dependabot
+- Remove .woodpecker.yml (#16)
+- *(ci)* Test all features (#17)
+- *(ci)* Run live tests using ci-chatmail.testrun.org (#20)
+- *(license)* Update copyright (#21)
+- Rename the library to vdkim (#22)
+- *(ci)* Run fuzz tests in CI (#39)
+- Configure git cliff (#41)
+- *(ci)* Run docs tests in CI (#48)
+
+### Refactor
+
+- Apply fmt, clippy and taplo suggestions
+- Switch to 2024 edition (#40)
+- *(examples)* Change min_key_bits in comment to 2048 (#49)
 
 # viadkim changelog
 

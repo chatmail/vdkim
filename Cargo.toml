@@ -1,6 +1,6 @@
 [package]
 name = "vdkim"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.91"
 description = "Implementation of the DomainKeys Identified Mail (DKIM) specification"
@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 categories = ["cryptography", "email"]
 keywords = ["dkim", "email", "smtp"]
 repository = "https://github.com/chatmail/vdkim"
-exclude = [".github"]
+exclude = [".github", "cliff.toml", "deny.toml"]
 
 [dependencies]
 base64ct = { version = "1.6.0", features = ["alloc"] }
