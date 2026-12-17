@@ -16,7 +16,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 
 use ed25519_dalek::{
-    pkcs8::DecodePublicKey, Signature, Signer, SigningKey, Verifier, VerifyingKey,
+    Signature, Signer, SigningKey, Verifier, VerifyingKey, pkcs8::DecodePublicKey,
 };
 use std::error::Error;
 

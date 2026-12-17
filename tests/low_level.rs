@@ -12,8 +12,8 @@ use vdkim::{
     quoted_printable,
     record::DkimKeyRecord,
     signature::{
-        CanonicalizationAlgorithm, DkimSignature, DomainName, Selector, SigningAlgorithm,
-        DKIM_SIGNATURE_NAME,
+        CanonicalizationAlgorithm, DKIM_SIGNATURE_NAME, DkimSignature, DomainName, Selector,
+        SigningAlgorithm,
     },
     signer::{HeaderSelection, SignRequest},
     verifier::{LookupTxt, VerificationStatus},

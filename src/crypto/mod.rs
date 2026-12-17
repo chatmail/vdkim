@@ -79,7 +79,7 @@ mod rsa;
 
 pub use self::{
     ed25519::{read_ed25519_verifying_key, sign_ed25519, verify_ed25519},
-    hash::{digest, CountingHasher, HashStatus, InsufficientInput},
+    hash::{CountingHasher, HashStatus, InsufficientInput, digest},
     rsa::{read_rsa_public_key, sign_rsa, verify_rsa},
 };
 

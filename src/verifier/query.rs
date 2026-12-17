@@ -18,8 +18,8 @@
 use crate::{
     signature::{DomainName, Selector},
     verifier::{
-        header::{VerifyStatus, VerifyTask},
         Config, LookupTxt,
+        header::{VerifyStatus, VerifyTask},
     },
 };
 use std::{

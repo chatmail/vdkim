@@ -20,10 +20,9 @@ use crate::{
     header::{FieldName, HeaderFields},
     message_hash::{self, BodyHashError, BodyHashResults},
     signer::{
-        self,
-        format::{self, UnsignedDkimSignature},
-        BodyLength, Expiration, HeaderSelection, OutputFormat, SignRequest, SigningError,
+        self, BodyLength, Expiration, HeaderSelection, OutputFormat, SignRequest, SigningError,
         SigningOutput, SigningResult, Timestamp,
+        format::{self, UnsignedDkimSignature},
     },
 };
 use std::{collections::HashSet, time::SystemTime};
@@ -92,9 +91,11 @@ where
     // signed headers must include From
     assert!(signed_headers.iter().any(|name| *name == "From"));
     // must not attempt to sign header names containing ';' (incompatible with DKIM-Signature)
-    assert!(!signed_headers
-        .iter()
-        .any(|name| name.as_ref().contains(';')));
+    assert!(
+        !signed_headers
+            .iter()
+            .any(|name| name.as_ref().contains(';'))
+    );
 
     // calculate timestamp and expiration
 

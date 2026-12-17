@@ -290,8 +290,8 @@ mod tests {
     use super::*;
     use crate::{signature::CanonicalizationAlgorithm::*, util};
     use rand::{
-        distr::{slice, Distribution},
         RngExt,
+        distr::{Distribution, slice},
     };
     use std::ops::RangeInclusive;
 

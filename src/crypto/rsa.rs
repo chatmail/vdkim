@@ -17,8 +17,8 @@
 
 use crate::crypto::HashAlgorithm;
 use rsa::{
-    pkcs1::DecodeRsaPublicKey, pkcs8::DecodePublicKey, traits::PublicKeyParts, Pkcs1v15Sign,
-    PrivateKey, PublicKey,
+    Pkcs1v15Sign, PrivateKey, PublicKey, pkcs1::DecodeRsaPublicKey, pkcs8::DecodePublicKey,
+    traits::PublicKeyParts,
 };
 use sha2::Sha256;
 use std::error::Error;

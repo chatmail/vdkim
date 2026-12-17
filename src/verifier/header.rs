@@ -20,12 +20,13 @@ use crate::{
     header::{FieldName, HeaderField, HeaderFields},
     record::{DkimKeyRecord, DkimKeyRecordError, SelectorFlag},
     signature::{
-        DkimSignature, DkimSignatureError, DkimSignatureErrorKind, DomainName, Identity,
-        DKIM_SIGNATURE_NAME,
+        DKIM_SIGNATURE_NAME, DkimSignature, DkimSignatureError, DkimSignatureErrorKind, DomainName,
+        Identity,
     },
     verifier::{
+        Config, LookupTxt, PolicyError, VerificationError,
         query::{Queries, QueryResult},
-        verify, Config, LookupTxt, PolicyError, VerificationError,
+        verify,
     },
 };
 use std::{
@@ -187,32 +188,32 @@ fn validate_signature(
         &sig.signed_headers,
     )?;
 
-    if let Some(len) = sig.body_length {
-        if usize::try_from(len).is_err() {
-            trace!(index, "body length declared in DKIM-Signature too large");
-            return Err(VerificationError::Overflow);
-        }
+    if let Some(len) = sig.body_length
+        && usize::try_from(len).is_err()
+    {
+        trace!(index, "body length declared in DKIM-Signature too large");
+        return Err(VerificationError::Overflow);
     }
 
     let current_t = config.current_timestamp();
 
-    if !config.allow_expired {
-        if let Some(t) = sig.expiration {
-            let delta = config.time_tolerance.as_secs();
-            if current_t >= t.saturating_add(delta) {
-                trace!(index, "DKIM-Signature has expired");
-                return Err(VerificationError::Policy(PolicyError::SignatureExpired));
-            }
+    if !config.allow_expired
+        && let Some(t) = sig.expiration
+    {
+        let delta = config.time_tolerance.as_secs();
+        if current_t >= t.saturating_add(delta) {
+            trace!(index, "DKIM-Signature has expired");
+            return Err(VerificationError::Policy(PolicyError::SignatureExpired));
         }
     }
 
-    if !config.allow_timestamp_in_future {
-        if let Some(t) = sig.timestamp {
-            let delta = config.time_tolerance.as_secs();
-            if t.saturating_sub(delta) > current_t {
-                trace!(index, "DKIM-Signature has timestamp in future");
-                return Err(VerificationError::Policy(PolicyError::TimestampInFuture));
-            }
+    if !config.allow_timestamp_in_future
+        && let Some(t) = sig.timestamp
+    {
+        let delta = config.time_tolerance.as_secs();
+        if t.saturating_sub(delta) > current_t {
+            trace!(index, "DKIM-Signature has timestamp in future");
+            return Err(VerificationError::Policy(PolicyError::TimestampInFuture));
         }
     }
 
@@ -438,16 +439,14 @@ fn validate_key_record(
         return Err(VerificationError::DisallowedHashAlgorithm);
     }
 
-    if record.flags.contains(&SelectorFlag::NoSubdomains) {
-        if let Some(identity) = identity {
-            // Parsing of the DKIM signature already ensures that *i=* domain is
-            // subdomain of *d=*, can now compare normalised (lowercase) A-label
-            // form directly.
-            if domain.to_ascii() != identity.domain.to_ascii() {
-                trace!("i= and d= domains not allowed to differ by public key record");
-                return Err(VerificationError::DomainMismatch);
-            }
-        }
+    if record.flags.contains(&SelectorFlag::NoSubdomains) && let Some(identity) = identity
+        // Parsing of the DKIM signature already ensures that *i=* domain is
+        // subdomain of *d=*, can now compare normalised (lowercase) A-label
+        // form directly.
+        && domain.to_ascii() != identity.domain.to_ascii()
+    {
+        trace!("i= and d= domains not allowed to differ by public key record");
+        return Err(VerificationError::DomainMismatch);
     }
 
     Ok(())
@@ -477,11 +476,11 @@ fn validate_verifying_key(
     verifying_key: &VerifyingKey,
     config: &Config,
 ) -> Result<(), VerificationError> {
-    if let Some(n) = verifying_key.key_size() {
-        if n < config.min_key_bits {
-            trace!("public key size not acceptable due to local policy");
-            return Err(VerificationError::Policy(PolicyError::KeyTooSmall));
-        }
+    if let Some(n) = verifying_key.key_size()
+        && n < config.min_key_bits
+    {
+        trace!("public key size not acceptable due to local policy");
+        return Err(VerificationError::Policy(PolicyError::KeyTooSmall));
     }
     Ok(())
 }

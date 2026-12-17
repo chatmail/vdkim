@@ -31,8 +31,8 @@ use crate::{
     crypto,
     header::{FieldName, HeaderFields},
     message_hash::{
-        body_hasher_key, BodyHashError, BodyHashResults, BodyHasher, BodyHasherBuilder,
-        BodyHasherStance,
+        BodyHashError, BodyHashResults, BodyHasher, BodyHasherBuilder, BodyHasherStance,
+        body_hasher_key,
     },
     record::{DkimKeyRecord, DkimKeyRecordError},
     signature::{DkimSignature, DkimSignatureError, DkimSignatureErrorKind},

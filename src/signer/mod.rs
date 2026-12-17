@@ -29,8 +29,8 @@ use crate::{
     message_hash::{BodyHasher, BodyHasherBuilder, BodyHasherStance},
     parse,
     signature::{
-        Canonicalization, CanonicalizationAlgorithm, DkimSignature, DomainName, Identity, Selector,
-        SigningAlgorithm, DKIM_SIGNATURE_NAME,
+        Canonicalization, CanonicalizationAlgorithm, DKIM_SIGNATURE_NAME, DkimSignature,
+        DomainName, Identity, Selector, SigningAlgorithm,
     },
     signer::format::LINE_WIDTH,
     tag_list,
@@ -378,10 +378,10 @@ fn validate_request<T: AsRef<SigningKey>>(request: &SignRequest<T>) -> Result<()
         }
     }
 
-    if let Some(identity) = &request.identity {
-        if !identity.domain.eq_or_subdomain_of(&request.domain) {
-            return Err(RequestError::DomainMismatch);
-        }
+    if let Some(identity) = &request.identity
+        && !identity.domain.eq_or_subdomain_of(&request.domain)
+    {
+        return Err(RequestError::DomainMismatch);
     }
 
     validate_timestamps(request.timestamp, request.expiration)?;
@@ -413,10 +413,10 @@ fn validate_request<T: AsRef<SigningKey>>(request: &SignRequest<T>) -> Result<()
 }
 
 fn validate_timestamps(timestamp: Timestamp, expiration: Expiration) -> Result<(), RequestError> {
-    if let Expiration::After(duration) = expiration {
-        if duration.as_secs() == 0 {
-            return Err(RequestError::ZeroExpirationDuration);
-        }
+    if let Expiration::After(duration) = expiration
+        && duration.as_secs() == 0
+    {
+        return Err(RequestError::ZeroExpirationDuration);
     }
 
     // Any combination making use of the ‘now’ timestamp cannot be checked here,

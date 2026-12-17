@@ -77,10 +77,10 @@ fn make_original_dkim_sig(value: &str) -> Cow<'_, str> {
                 last_i = i + 1;
             }
             None => {
-                if last_i != val.len() {
-                    if let Some(n) = b_tag_prefix_len(&val[last_i..]) {
-                        val = value[..(last_i + n)].into();
-                    }
+                if last_i != val.len()
+                    && let Some(n) = b_tag_prefix_len(&val[last_i..])
+                {
+                    val = value[..(last_i + n)].into();
                 }
                 break;
             }
