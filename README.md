@@ -23,7 +23,7 @@ Of particular importance is that the library should be **efficient**. Some items
 of note in this rubric are: doing DNS requests for public key records
 concurrently; bypass or shortcut message body processing where this is possible,
 and without the whole message being in memory at once; or sharing message body
-canonicalisation results among signature evaluation tasks.
+canonicalization results among signature evaluation tasks.
 
 Of equal importance is **resilience** and **compatibility in handling inputs**.
 Notably, internationalised email is fully supported in vdkim. But also

@@ -161,7 +161,7 @@ impl BodyCanonicalizer {
         }
     }
 
-    // Canonicalisation recognises only CRLF as line separator/terminator, stray
+    // Canonicalization recognises only CRLF as line separator/terminator, stray
     // CR and LF are treated like other bytes.
 
     /// Canonicalizes a chunk of message body content.
