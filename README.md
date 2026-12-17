@@ -57,8 +57,8 @@ The minimum supported Rust version is 1.91.0.
 
 [Rust]: https://www.rust-lang.org
 [vdkim]: https://crates.io/crates/vdkim
-[`Signer`]: https://docs.rs/vdkim/0.2.0/vdkim/signer/struct.Signer.html
-[`Verifier`]: https://docs.rs/vdkim/0.2.0/vdkim/verifier/struct.Verifier.html
+[`Signer`]: https://docs.rs/vdkim/0.3.0/vdkim/signer/struct.Signer.html
+[`Verifier`]: https://docs.rs/vdkim/0.3.0/vdkim/verifier/struct.Verifier.html
 [API documentation]: https://docs.rs/vdkim
 
 ## Examples
