@@ -30,7 +30,7 @@
 //! signing and verification process. It is, however, closed, and not
 //! extensible. Instead, the low-level building blocks are provided in various
 //! additional modules. They contain basic helpers for cryptography,
-//! canonicalisation, encoding, etc. Users familiar with DKIM could use these
+//! canonicalization, encoding, etc. Users familiar with DKIM could use these
 //! building blocks to build their own signing and verification facilities.
 //!
 //! # Usage
